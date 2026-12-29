@@ -13,6 +13,9 @@ class DayController extends Controller
 
     public function today(): RedirectResponse
     {
+        // ログイン直後などのお知らせを、もう1回先の画面まで持ち越す
+        session()->reflash();
+
         return redirect()->route('days.show', $this->diary->today()->toDateString());
     }
 

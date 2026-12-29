@@ -21,6 +21,11 @@
         <label>パスワード（確認）
             <input class="input" type="password" name="password_confirmation" autocomplete="new-password" minlength="8" required>
         </label>
+        <label class="check-line">
+            <input type="checkbox" name="terms" value="1" required @checked(old('terms'))>
+            <span><a class="link" href="{{ route('terms') }}" target="_blank">利用規約</a>と<a class="link" href="{{ route('privacy') }}" target="_blank">プライバシーポリシー</a>に同意する</span>
+        </label>
+        @error('terms')<p class="error">{{ $message }}</p>@enderror
         <button class="primary">登録してはじめる</button>
     </form>
 

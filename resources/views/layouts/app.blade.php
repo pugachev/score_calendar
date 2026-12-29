@@ -14,6 +14,12 @@
 <body>
     <p id="notice" class="notice" role="alert" hidden></p>
     <main id="screen">
+        @if (session('status'))
+            <p class="flash" role="status">{{ session('status') }}</p>
+        @endif
+        @if (session('problem'))
+            <p class="flash is-problem" role="alert">{{ session('problem') }}</p>
+        @endif
         @yield('content')
     </main>
 </body>

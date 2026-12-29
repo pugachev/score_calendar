@@ -18,3 +18,25 @@
 ```
 0 20 * * * cd /home/ubuntu/score_calendar && docker compose exec -T -u www-data app php artisan diary:backup >> /home/ubuntu/score_backup.log 2>&1
 ```
+
+## メール（Resend の SMTP）
+
+`.env.production` に設定する。
+
+```
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.resend.com
+MAIL_PORT=465
+MAIL_USERNAME=resend
+MAIL_PASSWORD=（ResendのAPIキー）
+MAIL_FROM_ADDRESS=noreply@（Resendで認証済みのドメイン）
+MAIL_FROM_NAME=点数カレンダー
+DIARY_OPERATOR=（規約に載せる運営者名）
+DIARY_CONTACT=（規約に載せる連絡先）
+```
+
+確認メールが届かず自分がログインできなくなったとき（アドレスは自分のものに置き換える）
+
+```
+docker compose exec -u www-data -e HOME=/tmp app php artisan tinker --execute="App\Models\User::firstWhere('email', 'me@example.com')->markEmailAsVerified();"
+```

@@ -25,8 +25,12 @@
         <button class="primary">ログイン</button>
     </form>
 
-    @if (config('diary.registration_open'))
-        <a class="quiet" href="{{ route('register') }}">はじめての方はこちら</a>
-    @endif
+    <div class="actions">
+        @if (config('diary.registration_open'))
+            <a class="quiet" href="{{ route('register') }}">はじめての方はこちら</a>
+        @endif
+        <a class="quiet" href="{{ route('password.request') }}">パスワードを忘れたとき</a>
+    </div>
+    @include('_legal-links')
 </div>
 @endsection

@@ -12,6 +12,8 @@ use Illuminate\View\View;
 
 class RegisterController extends Controller
 {
+    use SendsMail;
+
     public function create(): View
     {
         abort_unless(config('diary.registration_open'), 404);
@@ -26,11 +28,18 @@ class RegisterController extends Controller
         $validated = $request->validate([
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'confirmed', Password::min(8)],
+            'terms' => ['accepted'],
         ]);
 
-        Auth::login(User::create($validated), remember: true);
+        $user = new User(['email' => $validated['email'], 'password' => $validated['password']]);
+        $user->forceFill(['terms_accepted_at' => now()])->save();
+
+        Auth::login($user, remember: true);
         $request->session()->regenerate();
 
-        return redirect()->route('today');
+        $sent = $this->trySending(fn () => $user->sendEmailVerificationNotification());
+
+        return redirect()->route('verification.notice')
+            ->with($sent ? [] : ['problem' => __('passwords.mail_failed')]);
     }
 }

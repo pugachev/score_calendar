@@ -28,10 +28,12 @@ class ScreenTest extends TestCase
     public function test_登録するとログインして今日の画面へ進む(): void
     {
         $this->post('/register', [
-            'email' => 'new@example.com', 'password' => 'secret-pass', 'password_confirmation' => 'secret-pass',
-        ])->assertRedirect('/');
+            'email' => 'new@example.com', 'password' => 'secret-pass', 'password_confirmation' => 'secret-pass', 'terms' => '1',
+        ])->assertRedirect('/email/verify');
 
         $this->assertAuthenticated();
+        User::firstWhere('email', 'new@example.com')->markEmailAsVerified();
+        auth()->user()->refresh();
         $this->get('/')->assertRedirect(self::TODAY);
         $this->get(self::TODAY)->assertOk()->assertSee('12月29日 火');
     }

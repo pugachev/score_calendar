@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'accepted' => ':attributeへの同意が必要です。',
+    'current_password' => 'パスワードが違います。',
     'required' => ':attributeを入力してください。',
     'string' => ':attributeは文字で入力してください。',
     'integer' => ':attributeは数字で選んでください。',
@@ -19,6 +21,7 @@ return [
     'attributes' => [
         'email' => 'メールアドレス',
         'password' => 'パスワード',
+        'terms' => '利用規約とプライバシーポリシー',
         'title' => '項目名',
         'body' => 'モヤモヤ',
         'points' => '重み',

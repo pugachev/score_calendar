@@ -51,6 +51,7 @@
     <div class="actions">
         <a class="primary" href="{{ route('today') }}">今夜のぶんを書く</a>
         <a class="quiet" href="{{ route('habits.index') }}">いつもの項目を編集</a>
+        <a class="quiet" href="{{ route('account') }}">アカウント</a>
         <form method="post" action="{{ route('logout') }}">
             @csrf
             <button class="quiet">ログアウト</button>

@@ -139,3 +139,16 @@ input[type=checkbox] { width: 24px; height: 24px; margin: 0; flex: none; accent-
 @media (prefers-reduced-motion: reduce) {
     .worry { transition: none; }
 }
+
+/* お知らせ、アカウント、規約 */
+.flash { margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: #1d3a3f; color: #d6f0ea; }
+.flash.is-problem { background: #ffd9d0; color: #4a150a; }
+.link { text-decoration: underline; text-underline-offset: 3px; }
+.legal-links { display: flex; justify-content: center; gap: 24px; font-size: 14px; color: var(--soft); }
+.legal-links a { min-height: 44px; display: flex; align-items: center; }
+.leave summary { min-height: 44px; display: flex; align-items: center; color: #ffb3a5; cursor: pointer; }
+.danger { min-height: 54px; border: 0; border-radius: 27px; background: #ffb3a5; color: #3b0f06; font-weight: 700; }
+.legal { display: flex; flex-direction: column; gap: 12px; padding: 16px 0; line-height: 1.8; }
+.legal h2 { margin-top: 20px; }
+.legal ul { padding-left: 1.3em; list-style: disc; }
+.legal li + li { margin-top: 6px; }
