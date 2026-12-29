@@ -151,4 +151,22 @@ class ScreenTest extends TestCase
         $this->get('/habits')->assertSee('同僚に挨拶する')->assertSee('12月30日だけ');
         $this->get(self::TODAY)->assertSee('同僚に挨拶する')->assertDontSee('賞与');
     }
+
+    public function test_登録を閉じると誰も登録できない(): void
+    {
+        config(['diary.registration_open' => false]);
+
+        $this->get('/login')->assertOk()->assertDontSee('はじめての方');
+        $this->get('/register')->assertNotFound();
+        $this->post('/register', [
+            'email' => 'new@example.com', 'password' => 'secret-pass', 'password_confirmation' => 'secret-pass',
+        ])->assertNotFound();
+        $this->assertDatabaseMissing('users', ['email' => 'new@example.com']);
+    }
+
+    public function test_nginx越しでもhttpsのURLになる(): void
+    {
+        $this->get('/', ['X-Forwarded-Proto' => 'https', 'X-Forwarded-Host' => 'score.example.com'])
+            ->assertRedirect('https://score.example.com/login');
+    }
 }

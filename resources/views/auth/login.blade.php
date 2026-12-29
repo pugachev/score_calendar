@@ -25,6 +25,8 @@
         <button class="primary">ログイン</button>
     </form>
 
-    <a class="quiet" href="{{ route('register') }}">はじめての方はこちら</a>
+    @if (config('diary.registration_open'))
+        <a class="quiet" href="{{ route('register') }}">はじめての方はこちら</a>
+    @endif
 </div>
 @endsection

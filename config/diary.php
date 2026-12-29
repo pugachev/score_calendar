@@ -4,6 +4,9 @@ return [
     // 画面に出すサービス名（仮）
     'name' => env('DIARY_NAME', '点数カレンダー'),
 
+    // 新規登録を受け付けるか
+    'registration_open' => (bool) env('DIARY_REGISTRATION', true),
+
     // 日付の区切りを判定するタイムゾーン（アプリ全体の timezone とは別に持つ）
     'timezone' => env('DIARY_TIMEZONE', 'Asia/Tokyo'),
 

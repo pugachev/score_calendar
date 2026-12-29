@@ -1,0 +1,18 @@
+name: score_calendar
+
+services:
+  app:
+    build: .
+    image: score_calendar-app
+    restart: unless-stopped
+    env_file: .env.production
+    # 外からは直接つながせず、Nginx からだけ受ける
+    ports:
+      - "127.0.0.1:8092:80"
+    volumes:
+      - ./data:/data
+    mem_limit: 300m
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "3"
