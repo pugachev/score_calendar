@@ -32,8 +32,8 @@
     <p>法令に基づく場合を除き、ご本人の同意なく第三者に情報を提供しません。運営のために、次の事業者のサービスを使っています。</p>
     <ul>
         <li><strong>Amazon Web Services</strong>：サーバー（東京リージョン）。すべての情報を保存します。</li>
-        <li><strong>Resend（アメリカの事業者）</strong>：メールの送信。メールアドレスとメールの本文を渡します。書いた内容は渡しません。</li>
-        <li><strong>Google Fonts（アメリカの事業者）</strong>：文字の表示。画面を開いたときに、IPアドレスやブラウザの種類がブラウザからGoogleへ送られます。</li>
+        <li><strong>Gmail（Google、アメリカの事業者）</strong>：メールの送信。メールアドレスとメールの本文を渡します。書いた内容は渡しません。</li>
+        <li><strong>Google Fonts（Google、アメリカの事業者）</strong>：文字の表示。画面を開いたときに、IPアドレスやブラウザの種類がブラウザからGoogleへ送られます。</li>
     </ul>
 
     <h2>5. Cookie</h2>

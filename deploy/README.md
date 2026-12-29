@@ -19,17 +19,17 @@
 0 20 * * * cd /home/ubuntu/score_calendar && docker compose exec -T -u www-data app php artisan diary:backup >> /home/ubuntu/score_backup.log 2>&1
 ```
 
-## メール（Resend の SMTP）
+## メール（専用 Gmail の SMTP）
 
 `.env.production` に設定する。
 
 ```
 MAIL_MAILER=smtp
-MAIL_HOST=smtp.resend.com
+MAIL_HOST=smtp.gmail.com
 MAIL_PORT=465
-MAIL_USERNAME=resend
-MAIL_PASSWORD=（ResendのAPIキー）
-MAIL_FROM_ADDRESS=noreply@（Resendで認証済みのドメイン）
+MAIL_USERNAME=（専用のGmailアドレス）
+MAIL_PASSWORD=（アプリ パスワード16文字、空白なし）
+MAIL_FROM_ADDRESS=（専用のGmailアドレス）
 MAIL_FROM_NAME=点数カレンダー
 DIARY_OPERATOR=（規約に載せる運営者名）
 DIARY_CONTACT=（規約に載せる連絡先）
