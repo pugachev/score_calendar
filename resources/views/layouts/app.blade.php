@@ -6,6 +6,19 @@
     <meta name="theme-color" content="#161c2f">
     <meta name="robots" content="noindex">
     <title>@yield('title') | {{ config('diary.name') }}</title>
+    @php $description = '良かったことに点をつけて、モヤモヤは書いて流す。合計5点で、その日は合格。寝る前に今日を閉じるWebサービスです。'; @endphp
+    <meta name="description" content="{{ $description }}">
+    {{-- URLを共有したときのカード。個人の内容を含めないよう、全ページ同じ文にする --}}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config('diary.name') }}">
+    <meta property="og:title" content="{{ config('diary.name') }} | 寝る前に書いて、流して、おしまい。">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ config('app.url') }}">
+    <meta property="og:image" content="{{ asset('ogp.png') }}?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="apple-mobile-web-app-title" content="{{ config('diary.name') }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}?v=1" sizes="48x48">
     <link rel="icon" href="{{ asset('icon-192.png') }}?v=1" type="image/png" sizes="192x192">

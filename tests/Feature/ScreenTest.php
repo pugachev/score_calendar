@@ -171,4 +171,15 @@ class ScreenTest extends TestCase
         $this->get('/', ['X-Forwarded-Proto' => 'https', 'X-Forwarded-Host' => 'score.example.com'])
             ->assertRedirect('https://score.example.com/login');
     }
+
+    public function test_共有カードの画像は絶対URLで_日記の中身は載らない(): void
+    {
+        $this->actingAs($this->user)->post(self::TODAY.'/items', ['title' => '内緒の項目', 'points' => 1]);
+        $head = str($this->get(self::TODAY)->assertOk()->getContent())->before('</head>')->toString();
+
+        $this->assertMatchesRegularExpression('#og:image" content="https?://[^"]+/ogp\.png#', $head);
+        $this->assertStringContainsString('summary_large_image', $head);
+        $this->assertStringNotContainsString('内緒の項目', $head);
+        $this->assertFileExists(public_path('ogp.png'));
+    }
 }
